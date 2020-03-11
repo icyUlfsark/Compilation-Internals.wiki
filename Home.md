@@ -37,7 +37,7 @@ Assembly will generate the machine code needed to run the program, but still req
 
 run `gcc -c main.c` to get the object file.
 
-run `objdump -M intel -d main.0` to view the contents
+run `objdump -M intel -d main.o` to view the contents
 
 <img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/objectFile.png" width="500">
 
