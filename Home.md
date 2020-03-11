@@ -69,7 +69,7 @@ This will strip all the symbolic information and turn it into a giant glob as se
 
 <img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/pics/strippedELF.png" width="500">
 
-Since this executable is much harder to read, I will help you out by pointing out several key start addresses. Our original main function begins at 0x40114C. The add function is at 0x401126 and the sub function is at 0x40113A. 
+Above is a small snippet of the functions we wrote in the original main.c file that have been translated into machine code and stripped of its symbols. Since this executable is much harder to read, I will help you out by pointing out several key start addresses. Our original main function begins at 0x40114C. The add function is at 0x401126 and the sub function is at 0x40113A. 
 
 That is all folks!!!
 
