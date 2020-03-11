@@ -17,7 +17,7 @@ run `$ gcc -E -P main.c` to see the preprocessor leave only c code in the source
 
 <img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/preprocessor.png" width="500">
 
-As seen above, only c code remains. The preprocessor expanded #include<stdio.h> and included that header file above int main(). All of those typedefs (not pictured) and function prototypes (some pictured) will allow our source code to call functions and types from other files. Additionally, notice that the #define macro was also expanded and that printf() no longer calls RESULT. Instead, RESULT was substituted with the string "Result" as we commanded the preprocessor to do. On to the next compilation step: Compilation! Yes, it is also called compilation.
+As seen above, only c code remains (the output is a .c file after all). The preprocessor expanded #include<stdio.h> and included that header file above int main(). All of those typedefs (not pictured) and function prototypes (some pictured) will allow our source code to call functions and types from other files. Additionally, notice that the #define macro was also expanded and that printf() no longer calls RESULT. Instead, RESULT was substituted with the string "Result" as we commanded the preprocessor to do. On to the next compilation step: Compilation! Yes, it is also called compilation.
 
 ## Compilation
 
@@ -61,7 +61,7 @@ run `objdump -M intel -d main.exe` to view it
 
 <img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/unstrippedELF.png" width="500">
 
-As seen above in the tiny code snippet, (run `$ gcc -M intel -d main.exe`), all relocation symbols are fully resolved and the binary can be run.
+As seen above in the tiny code snippet, all relocation symbols are fully resolved and the binary can be run.
 
 To make it harder to read, recompile a new binary (mine is called main.exe.stripped), and run `$ strip --strip-all main.exe`
 
