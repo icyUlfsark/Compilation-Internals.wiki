@@ -1,4 +1,6 @@
-# Welcome to the Compilation-Internals wiki where we will examine the compilation process!
+# Welcome to the Compilation-Internals Wiki!
+
+This will be a very brief examination/review of the compilation process. It will be thorough in regards to addressing each of the 4 main steps of the compilation process with plenty of examples. It will not cover any step in a deep manner. 
 
 Compiling an executable happens in 4 steps as seen below: Preprocessing, Compilation, Assembly, and Linking.
 The image below shows the flow between each stage as well as the files that are produced.
