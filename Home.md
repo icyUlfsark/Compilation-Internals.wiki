@@ -11,11 +11,11 @@ Preprocessing can be thought of as simple text substitution. It is a little more
 
 The image below is our original source code.
 
-<img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/mainCSrc.png" width="500">
+<img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/pics/mainCSrc.png" width="500">
 
 run `$ gcc -E -P main.c` to see the preprocessor leave only c code in the source file.
 
-<img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/preprocessor.png" width="500">
+<img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/pics/preprocessor.png" width="500">
 
 As seen above, only c code remains (the output is a .c file after all). The preprocessor expanded #include<stdio.h> and included that header file above int main(). All of those typedefs (not pictured) and function prototypes (some pictured) will allow our source code to call functions and types from other files. Additionally, notice that the #define macro was also expanded and that printf() no longer calls RESULT. Instead, RESULT was substituted with the string "Result" as we commanded the preprocessor to do. On to the next compilation step: Compilation! Yes, it is also called compilation.
 
@@ -27,7 +27,7 @@ run `$ gcc -S -masm=intel main.c` to generate the .s file
 
 run `$ cat main.s` or `$ vim main.s` to view it
 
-<img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/compiledAssembly.png" width="500">
+<img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/pics/compiledAssembly.png" width="500">
 
 It is relatively easy to read because all symbols functions are preserved. Notice, however, that there are not any addresses to the right of the file. This is because the c code was translated into assembly. We still have to assemble it into machine code!
 
@@ -39,7 +39,7 @@ run `gcc -c main.c` to get the object file.
 
 run `objdump -M intel -d main.o` to view the contents
 
-<img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/objectFile.png" width="500">
+<img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/pics/objectFile.png" width="500">
 
 The above image is the .text section of an assembly file. Notice that calls to add(), sub(), and printf() point to random locations. This is because during the assembly phase, all source files are independently assembled into object files. This means that the compiler doesn't know 1) the base address of the final executable and 2) the addresses of other object files. Likewise, our call to printf() no longer knows where our strings are and is also gibberish. Luckily, the linker will resolve this!
 
@@ -47,7 +47,7 @@ One final thing we can do at this stage before the linker is look at the relocat
 
 run `readelf --relocs main.o` 
 
-<img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/relocationSymbols.png" width="500">
+<img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/pics/relocationSymbols.png" width="500">
 
 Notice that the relocation symbols's offsets correspond to the places that are gibberish. These offsets are where the linker will resolve the unknown addresses. To learn more about this and why these particular offsets need to be modified, take a look at x86_64 opcodes and machine instructions. 
 
@@ -59,7 +59,7 @@ run `gcc -o main.exe main.c` to get the executable (the linker is always last)
 
 run `objdump -M intel -d main.exe` to view it
 
-<img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/unstrippedELF.png" width="500">
+<img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/pics/unstrippedELF.png" width="500">
 
 As seen above in the tiny code snippet, all relocation symbols are fully resolved and the binary can be run.
 
@@ -67,7 +67,7 @@ To make it harder to read, recompile a new binary (mine is called main.exe.strip
 
 This will strip all the symbolic information and turn it into a giant glob as seen below!
 
-<img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/strippedELF.png" width="500">
+<img src="https://github.com/icyUlfsark/Compilation-Internals/blob/master/pics/strippedELF.png" width="500">
 
 Since this executable is much harder to read, I will help you out by pointing out several key start addresses. Our original main function begins at 0x40114C. The add function is at 0x401126 and the sub function is at 0x40113A. 
 
