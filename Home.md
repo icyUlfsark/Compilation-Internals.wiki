@@ -75,7 +75,7 @@ That is all folks!!!
 
 This tutorial is not meant to go any deeper and is meant to give a brief introduction to compilation with some sample code and files. For more in depth information, please reference Assembly books and Binary Analysis books.
 
-to run the executables, simply run `$ ./main.exe` or `$ ./main.exe.stripped` 
+To run the executables, simply run `$ ./main.exe` or `$ ./main.exe.stripped` 
 Both will produce the same result, 10, and print it to your command line.
 
 Happy Coding!
